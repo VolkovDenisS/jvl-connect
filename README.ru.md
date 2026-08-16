@@ -128,7 +128,7 @@ jvl install --help
 
 ```
 jvl.sh                    точка входа, главное меню, регистрация команды
-lib/i18n.sh               выбор и сохранение языка
+lib/i18n.sh               выбор и сохранение языка, дисклеймер о назначении/ответственности
 lib/common.sh             хелперы ввода, вывода/цвета, прогресс-бар
 lib/preflight.sh          безопасные проверки окружения
 lib/install.sh            мастер установки
@@ -139,7 +139,7 @@ lib/render_inbounds.py    сборка API-payload'ов inbound для 3X-UI
 lib/render_settings.py    патч настроек нативной подписки 3X-UI
 manifest/artifacts.env    закреплённая версия/URL/SHA-256 3X-UI
 manifest/templates.env    закреплённые репозитории и коммиты шаблонов сайта
-docs/architecture.md      более глубокие технические заметки
+docs/architecture.ru.md   более глубокие технические заметки (по-английски: architecture.md)
 ```
 
 ## Лицензия

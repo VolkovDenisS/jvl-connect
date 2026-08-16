@@ -128,7 +128,7 @@ Generated automatically, or set your own username/password during setup.
 
 ```
 jvl.sh                    entry point, main menu, command registration
-lib/i18n.sh               language selection and persistence
+lib/i18n.sh               language selection and persistence, purpose/liability disclaimer
 lib/common.sh             input helpers, output/color helpers, progress bar
 lib/preflight.sh          safe environment checks
 lib/install.sh            install wizard
@@ -139,7 +139,7 @@ lib/render_inbounds.py    builds the 3X-UI inbound API payloads
 lib/render_settings.py    patches 3X-UI's native-subscription settings
 manifest/artifacts.env    pinned 3X-UI version, URL, SHA-256
 manifest/templates.env    pinned site-template repos and commits
-docs/architecture.md      deeper technical notes
+docs/architecture.md      deeper technical notes (also in Russian: architecture.ru.md)
 ```
 
 ## License
