@@ -636,3 +636,32 @@ PY
     fi
     printf '\n'
 }
+
+# Re-displays the panel/subscription block from the end of the install, read
+# back from credentials.json, for whenever it scrolled off screen.
+jvl_show_credentials() {
+    local creds="${JVL_STATE_DIR}/credentials.json"
+    local panel_url panel_user panel_pass sub_url
+    [[ "$(id -u)" -eq 0 ]] || { jvl_error "$(jvl_text 'This requires root.' 'Это требует root.')"; return 1; }
+    [[ -f "$creds" ]] || {
+        jvl_warn "$(jvl_text 'No Jvl installation was found. Install first.' 'Установка Jvl не найдена. Сначала установите.')"
+        return 0
+    }
+    IFS='|' read -r panel_url panel_user panel_pass sub_url < <(
+        python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+print("{}|{}|{}|{}".format(d.get("panel_url", ""), d.get("panel_username", ""), d.get("panel_password", ""), d.get("subscription_url", "")))
+' "$creds"
+    ) || {
+        jvl_error "$(jvl_text 'Failed to read credentials.json.' 'Не удалось прочитать credentials.json.')"
+        return 1
+    }
+    jvl_header "$(jvl_text 'Panel & subscription' 'Панель и подписка')"
+    printf '  %-13s %s\n' "$(jvl_text 'Panel:' 'Панель:')" "$panel_url"
+    printf '  %-13s %s\n' "$(jvl_text 'Username:' 'Логин:')" "$panel_user"
+    printf '  %-13s %s\n' "$(jvl_text 'Password:' 'Пароль:')" "$panel_pass"
+    printf '  %-13s %s\n' "$(jvl_text 'Subscription:' 'Подписка:')" "$sub_url"
+    printf '  %-13s %s/credentials.json\n' "$(jvl_text 'Credentials:' 'Данные:')" "$JVL_STATE_DIR"
+    printf '\n'
+}

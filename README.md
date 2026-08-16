@@ -68,7 +68,7 @@ By default it mirrors Easy mode (all profiles, random camouflage, Reality sharin
 
 ## What it sets up
 
-An interactive menu walks you through installing one or more VLESS/Hysteria2 profiles behind [Caddy](https://caddyserver.com/), fully removing them again, or running safe VPS diagnostics. Installing offers two paths: **Easy** just asks for your domain and applies sensible defaults for everything else (all profiles, random camouflage site, Reality sharing TCP/443, auto-generated panel credentials), while **Manual** walks through every choice yourself.
+An interactive menu walks you through installing one or more VLESS/Hysteria2 profiles behind [Caddy](https://caddyserver.com/), re-displaying the panel URL and credentials for an existing install, fully removing them again, or running safe VPS diagnostics. Installing offers two paths: **Easy** just asks for your domain and applies sensible defaults for everything else (all profiles, random camouflage site, Reality sharing TCP/443, auto-generated panel credentials), while **Manual** walks through every choice yourself.
 
 ### Profiles
 

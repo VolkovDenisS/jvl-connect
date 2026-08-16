@@ -50,18 +50,20 @@ main_menu() {
         jvl_header "Jvl Installer"
         printf '  %sv%s%s\n\n' "$JVL_DIM" "$JVL_VERSION" "$JVL_RESET"
         jvl_menu_item 1 '📦' "$(jvl_text 'Install/Reinstall Jvl' 'Установить/переустановить Jvl')"
-        jvl_menu_item 2 '🗑️' "$(jvl_text 'Remove Jvl' 'Удалить Jvl')"
-        jvl_menu_item 3 '🧪' "$(jvl_text 'VPS testing' 'Тестирование VPS')"
-        jvl_menu_item 4 '🌐' 'Язык/Language'
+        jvl_menu_item 2 '🔑' "$(jvl_text 'Panel & subscription info' 'Данные панели и подписки')"
+        jvl_menu_item 3 '🗑️' "$(jvl_text 'Remove Jvl' 'Удалить Jvl')"
+        jvl_menu_item 4 '🧪' "$(jvl_text 'VPS testing' 'Тестирование VPS')"
+        jvl_menu_item 5 '🌐' 'Язык/Language'
         jvl_menu_item 0 '🔙' "$(jvl_text 'Exit' 'Выход')"
         printf '\n'
 
-        choice="$(jvl_read_choice "$(jvl_text 'Select an action' 'Выберите действие')" 0 4)" || return 1
+        choice="$(jvl_read_choice "$(jvl_text 'Select an action' 'Выберите действие')" 0 5)" || return 1
         case "$choice" in
             1) jvl_install_wizard && return 0 || jvl_press_enter ;;
-            2) jvl_remove_menu ;;
-            3) jvl_tests_menu ;;
-            4) jvl_language_menu; jvl_press_enter ;;
+            2) jvl_show_credentials; jvl_press_enter ;;
+            3) jvl_remove_menu ;;
+            4) jvl_tests_menu ;;
+            5) jvl_language_menu; jvl_press_enter ;;
             0) return 0 ;;
         esac
     done

@@ -6,8 +6,9 @@
 
 Jvl covers 3X-UI, the selected inbound profiles (Reality / XHTTP+TLS / Hysteria2 / all),
 the camouflage site or reverse proxy, Caddy, installing on either your own domain or a
-bare public VPS IP, the GeoIP flag on connection names, removing managed components, and
-running diagnostic VPS tests. A Telegram bot, a WebApp, a dedicated daemon, Cloudflare
+bare public VPS IP, the GeoIP flag on connection names, re-displaying an existing
+install's panel/subscription info, removing managed components, and running diagnostic
+VPS tests. A Telegram bot, a WebApp, a dedicated daemon, Cloudflare
 Tunnel, and migrating from someone else's panel are all out of scope.
 
 ## Install methods
