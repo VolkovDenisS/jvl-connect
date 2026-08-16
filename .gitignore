@@ -1,0 +1,7 @@
+*.log
+*.tmp
+.env
+
+# Separate reference project with its own license and git history —
+# not part of Jvl, kept locally for comparison only.
+goVLESS-audit/
