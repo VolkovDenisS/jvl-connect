@@ -4,21 +4,7 @@
 
 An independent, from-scratch installer for [3X-UI](https://github.com/MHSanaei/3x-ui) on a small VPS. It does not fork or reuse another installer's code — the wizard, the Xray inbound configs, the Caddy integration and the removal logic are all original.
 
-**Contents:** [Quick start](#quick-start) · [Purpose & disclaimer](#purpose--disclaimer) · [What it sets up](#what-it-sets-up) · [Requirements](#requirements) · [Usage](#usage) · [Design principles](#design-principles) · [Layout](#layout) · [License](#license)
-
-## Quick start
-
-On your VPS, as root:
-
-```bash
-git clone https://github.com/VolkovDenisS/jvl-connect.git
-cd jvl-connect
-bash jvl.sh
-```
-
-(No `git`? `apt install -y git` first.)
-
-Opens an interactive menu — install, remove, run VPS diagnostics, or switch language. For scripted/non-interactive installs, see [Usage](#usage) below.
+**Contents:** [Purpose & disclaimer](#purpose--disclaimer) · [Quick start](#quick-start) · [Usage](#usage) · [What it sets up](#what-it-sets-up) · [Requirements](#requirements) · [Design principles](#design-principles) · [Layout](#layout) · [License](#license)
 
 ## Purpose & disclaimer
 
@@ -34,6 +20,51 @@ The software is provided "as is", without warranty of any kind, including any wa
 The installer shows this same text and asks you to accept it before every install (`jvl install` requires `--accept-disclaimer` every time in scripted mode) — it is not remembered between runs.
 
 </details>
+
+## Quick start
+
+On your VPS, as root:
+
+```bash
+apt update && apt install -y git curl
+git clone https://github.com/VolkovDenisS/jvl-connect.git /opt/jvl-connect
+bash /opt/jvl-connect/jvl.sh
+```
+
+Opens an interactive menu — install, remove, run VPS diagnostics, or switch language. For scripted/non-interactive installs, see [Usage](#usage) below.
+
+## Usage
+
+```bash
+bash jvl.sh
+
+# After the first run as root, the menu is also available as:
+jvl
+
+# Non-destructive check — DNS, ports, OS, disk, nothing is changed:
+jvl --preflight vpn.example.com
+```
+
+The first interactive run asks for English or Russian (English is the default); the choice is saved to `/etc/jvl/language` and can be changed later from the menu. `jvl --help` lists the non-interactive flags.
+
+Re-running install on top of an existing Jvl installation offers to remove it and start over — this issues new keys and credentials, so any client already configured with the old subscription will need to be re-added.
+
+### Scripted install
+
+`jvl install` runs the same installer non-interactively, driven entirely by flags — no menu, no prompts:
+
+```bash
+# Preview the plan without changing anything (no --yes: dry run)
+jvl install --domain=vpn.example.com
+
+# Actually install
+jvl install --domain=vpn.example.com --accept-disclaimer --yes
+
+# Every option is overridable; see the full flag list
+jvl install --help
+```
+
+By default it mirrors Easy mode (all profiles, random camouflage, Reality sharing TCP/443, auto-generated panel credentials) unless overridden with flags like `--profile=`, `--camouflage=`, `--reality-target=`, `--panel-user=`, etc. An existing Jvl installation is left untouched unless `--force-reinstall` is also passed. Every time you actually install (`--yes`), also add `--accept-disclaimer` — see [Purpose & disclaimer](#purpose--disclaimer) above.
 
 ## What it sets up
 
@@ -82,41 +113,7 @@ Generated automatically, or set your own username/password during setup.
 
 - Ubuntu 24.04 or Debian 12, x86_64 or aarch64
 - root
-- `git` to fetch the repo (`apt install -y git` if missing)
 - `curl`, and one of `getent` / `dig` / `host` for DNS checks
-
-## Usage
-
-```bash
-bash jvl.sh
-
-# After the first run as root, the menu is also available as:
-jvl
-
-# Non-destructive check — DNS, ports, OS, disk, nothing is changed:
-jvl --preflight vpn.example.com
-```
-
-The first interactive run asks for English or Russian (English is the default); the choice is saved to `/etc/jvl/language` and can be changed later from the menu. `jvl --help` lists the non-interactive flags.
-
-Re-running install on top of an existing Jvl installation offers to remove it and start over — this issues new keys and credentials, so any client already configured with the old subscription will need to be re-added.
-
-### Scripted install
-
-`jvl install` runs the same installer non-interactively, driven entirely by flags — no menu, no prompts:
-
-```bash
-# Preview the plan without changing anything (no --yes: dry run)
-jvl install --domain=vpn.example.com
-
-# Actually install
-jvl install --domain=vpn.example.com --accept-disclaimer --yes
-
-# Every option is overridable; see the full flag list
-jvl install --help
-```
-
-By default it mirrors Easy mode (all profiles, random camouflage, Reality sharing TCP/443, auto-generated panel credentials) unless overridden with flags like `--profile=`, `--camouflage=`, `--reality-target=`, `--panel-user=`, etc. An existing Jvl installation is left untouched unless `--force-reinstall` is also passed. Every time you actually install (`--yes`), also add `--accept-disclaimer` — see [Purpose & disclaimer](#purpose--disclaimer) above.
 
 ## Design principles
 
@@ -131,18 +128,18 @@ By default it mirrors Easy mode (all profiles, random camouflage, Reality sharin
 
 ```
 jvl.sh                    entry point, main menu, command registration
-lib/i18n.sh                language selection and persistence
-lib/common.sh              input helpers, output/color helpers, progress bar
-lib/preflight.sh           non-destructive environment checks
-lib/install.sh              install wizard
-lib/backend.sh              privileged install/remove actions (3X-UI, Caddy, inbounds)
-lib/remove.sh                removal menu and reinstall cleanup
-lib/tests.sh                registry of diagnostic VPS scripts
-lib/render_inbounds.py       builds the 3X-UI inbound API payloads
-lib/render_settings.py       patches 3X-UI's native-subscription settings
-manifest/artifacts.env       pinned 3X-UI version, URL, SHA-256
-manifest/templates.env       pinned site-template repos and commits
-docs/architecture.md         deeper technical notes
+lib/i18n.sh               language selection and persistence
+lib/common.sh             input helpers, output/color helpers, progress bar
+lib/preflight.sh          non-destructive environment checks
+lib/install.sh            install wizard
+lib/backend.sh            privileged install/remove actions (3X-UI, Caddy, inbounds)
+lib/remove.sh             removal menu and reinstall cleanup
+lib/tests.sh              registry of diagnostic VPS scripts
+lib/render_inbounds.py    builds the 3X-UI inbound API payloads
+lib/render_settings.py    patches 3X-UI's native-subscription settings
+manifest/artifacts.env    pinned 3X-UI version, URL, SHA-256
+manifest/templates.env    pinned site-template repos and commits
+docs/architecture.md      deeper technical notes
 ```
 
 ## License
