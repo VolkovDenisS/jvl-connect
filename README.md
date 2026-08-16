@@ -8,9 +8,15 @@ An independent, from-scratch installer for [3X-UI](https://github.com/MHSanaei/3
 
 ## Quick start
 
+On your VPS, as root:
+
 ```bash
+git clone https://github.com/VolkovDenisS/jvl-connect.git
+cd jvl-connect
 bash jvl.sh
 ```
+
+(No `git`? `apt install -y git` first.)
 
 Opens an interactive menu — install, remove, run VPS diagnostics, or switch language. For scripted/non-interactive installs, see [Usage](#usage) below.
 
@@ -76,6 +82,7 @@ Generated automatically, or set your own username/password during setup.
 
 - Ubuntu 24.04 or Debian 12, x86_64 or aarch64
 - root
+- `git` to fetch the repo (`apt install -y git` if missing)
 - `curl`, and one of `getent` / `dig` / `host` for DNS checks
 
 ## Usage

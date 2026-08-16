@@ -8,9 +8,15 @@
 
 ## Быстрый старт
 
+На вашем VPS, от root:
+
 ```bash
+git clone https://github.com/VolkovDenisS/jvl-connect.git
+cd jvl-connect
 bash jvl.sh
 ```
+
+(Нет `git`? Сначала `apt install -y git`.)
 
 Открывает интерактивное меню — установка, удаление, диагностика VPS, смена языка. Для неинтерактивной/скриптовой установки — см. [Запуск](#запуск) ниже.
 
@@ -76,6 +82,7 @@ Jvl — это open-source установщик, который вы запус�
 
 - Ubuntu 24.04 или Debian 12, x86_64 или aarch64
 - root
+- `git` для скачивания репозитория (`apt install -y git`, если его нет)
 - `curl`, и один из `getent` / `dig` / `host` для проверки DNS
 
 ## Запуск
