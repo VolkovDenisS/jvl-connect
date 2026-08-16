@@ -2,7 +2,7 @@
 
 *[Русская версия / Russian version](README.ru.md)*
 
-An independent, from-scratch installer for [3X-UI](https://github.com/MHSanaei/3x-ui) on a small VPS. It does not fork or reuse another installer's code — the wizard, the Xray inbound configs, the Caddy integration and the removal logic are all original.
+Jvl is a self-contained utility for installing [3X-UI](https://github.com/MHSanaei/3x-ui) on your own VPS: an interactive wizard, a scriptable command-line mode, an Xray config generator, and Caddy integration. It installs and configures VLESS+Reality, XHTTP and Hysteria2 profiles, and runs VPS diagnostics.
 
 **Contents:** [Purpose & disclaimer](#purpose--disclaimer) · [Quick start](#quick-start) · [Usage](#usage) · [What it sets up](#what-it-sets-up) · [Requirements](#requirements) · [Design principles](#design-principles) · [Layout](#layout) · [License](#license)
 
@@ -41,7 +41,7 @@ bash jvl.sh
 # After the first run as root, the menu is also available as:
 jvl
 
-# Non-destructive check — DNS, ports, OS, disk, nothing is changed:
+# Check — DNS, ports, OS, disk, nothing is changed:
 jvl --preflight vpn.example.com
 ```
 
@@ -68,7 +68,7 @@ By default it mirrors Easy mode (all profiles, random camouflage, Reality sharin
 
 ## What it sets up
 
-An interactive menu walks you through installing one or more VLESS/Hysteria2 profiles behind [Caddy](https://caddyserver.com/), fully removing them again, or running non-destructive VPS diagnostics. Installing offers two paths: **Easy** just asks for your domain and applies sensible defaults for everything else (all profiles, random camouflage site, Reality sharing TCP/443, auto-generated panel credentials), while **Manual** walks through every choice yourself.
+An interactive menu walks you through installing one or more VLESS/Hysteria2 profiles behind [Caddy](https://caddyserver.com/), fully removing them again, or running safe VPS diagnostics. Installing offers two paths: **Easy** just asks for your domain and applies sensible defaults for everything else (all profiles, random camouflage site, Reality sharing TCP/443, auto-generated panel credentials), while **Manual** walks through every choice yourself.
 
 ### Profiles
 
@@ -130,7 +130,7 @@ Generated automatically, or set your own username/password during setup.
 jvl.sh                    entry point, main menu, command registration
 lib/i18n.sh               language selection and persistence
 lib/common.sh             input helpers, output/color helpers, progress bar
-lib/preflight.sh          non-destructive environment checks
+lib/preflight.sh          safe environment checks
 lib/install.sh            install wizard
 lib/backend.sh            privileged install/remove actions (3X-UI, Caddy, inbounds)
 lib/remove.sh             removal menu and reinstall cleanup
