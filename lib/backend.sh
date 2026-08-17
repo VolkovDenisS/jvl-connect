@@ -124,6 +124,10 @@ jvl_deploy_random_site() {
             rm -rf -- "$JVL_SITE_DIR"
         fi
     fi
+    # Some distro images ship /var/www with restrictive (e.g. 0700) permissions;
+    # Caddy runs as an unprivileged user and needs to traverse every ancestor
+    # directory to reach the site, not just JVL_SITE_DIR itself.
+    chmod 0755 "$(dirname "$JVL_SITE_DIR")" || { rm -rf -- "$tmp"; return 1; }
     install -d -m 0755 "$JVL_SITE_DIR"
     cp -a "${tmp}/${site_subdir}/." "$JVL_SITE_DIR/" || { rm -rf -- "$tmp"; return 1; }
     install -m 0644 "${tmp}/LICENSE" "${JVL_SITE_DIR}/LICENSE.template" || { rm -rf -- "$tmp"; return 1; }
