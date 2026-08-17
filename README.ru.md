@@ -111,7 +111,7 @@ jvl install --help
 
 ## Требования
 
-- Ubuntu 24.04 или Debian 12, x86_64 или aarch64
+- Ubuntu 24.04 или 26.04, или Debian 12, x86_64 или aarch64
 - root
 - `curl`, и один из `getent` / `dig` / `host` для проверки DNS
 

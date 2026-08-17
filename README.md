@@ -111,7 +111,7 @@ Generated automatically, or set your own username/password during setup.
 
 ## Requirements
 
-- Ubuntu 24.04 or Debian 12, x86_64 or aarch64
+- Ubuntu 24.04 or 26.04, or Debian 12, x86_64 or aarch64
 - root
 - `curl`, and one of `getent` / `dig` / `host` for DNS checks
 

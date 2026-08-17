@@ -3,7 +3,7 @@
 jvl_os_supported() {
     local os_id="$1" os_version="$2"
     case "$os_id" in
-        ubuntu) [[ "$os_version" == 24.04* ]] ;;
+        ubuntu) [[ "$os_version" == 24.04* || "$os_version" == 26.04* ]] ;;
         debian) [[ "$os_version" == 12* ]] ;;
         *) return 1 ;;
     esac
